@@ -24,6 +24,8 @@ swiftc \
     -o "$BINARY" \
     main.swift Fastmail.swift
 
+cp assets/AppIcon.icns assets/venetian-mask.svg assets/LUCIDE-LICENSE "$CONTENTS/Resources/"
+
 cat > "$CONTENTS/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -33,6 +35,8 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
     <string>en</string>
     <key>CFBundleExecutable</key>
     <string>MaskedEmail</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>local.masked-email-menu</string>
     <key>CFBundleInfoDictionaryVersion</key>

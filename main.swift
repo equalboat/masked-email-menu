@@ -108,7 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func buildStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        setStatusImage("envelope.fill", description: "Masked Email")
+        restoreStatusImage()
 
         let menu = NSMenu()
         menu.autoenablesItems = false
@@ -376,7 +376,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func restoreStatusImage() {
-        setStatusImage("envelope.fill", description: "Masked Email")
+        setStatusImage("theatermasks", description: "Masked Email")
+        // Prefer the bundled mask; the symbol above covers a missing file.
+        guard let url = Bundle.main.url(forResource: "venetian-mask", withExtension: "svg"),
+              let mask = NSImage(contentsOf: url) else { return }
+        mask.size = NSSize(width: 20, height: 20)
+        mask.isTemplate = true
+        mask.accessibilityDescription = "Masked Email"
+        statusItem?.button?.image = mask
     }
 
     private func flashStatus(_ symbol: String) {

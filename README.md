@@ -58,4 +58,6 @@ Then revoke the token in Fastmail.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The mask icon is
+[venetian-mask](https://lucide.dev/icons/venetian-mask) from Lucide, under the
+[ISC License](assets/LUCIDE-LICENSE).
